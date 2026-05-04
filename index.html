@@ -1,0 +1,1889 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>煉鋼廠活動佈告欄</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue: #00A9CA;
+  --blue-dark: #0089a8;
+  --blue-deep: #006880;
+  --blue-xlight: #e5f7fb;
+  --blue-light: #b3e8f3;
+  --white: #ffffff;
+  --off-white: #f7fbfd;
+  --text: #0d2d38;
+  --text-mid: #3a6370;
+  --text-muted: #7aa8b4;
+  --border: #d0edf4;
+  --radius: 14px;
+  --shadow: 0 2px 20px rgba(0,169,202,0.08);
+  --shadow-hover: 0 10px 40px rgba(0,169,202,0.18);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--off-white);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ─── NAV ─── */
+nav {
+  background: var(--white);
+  border-bottom: 2px solid var(--blue);
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 62px;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  box-shadow: 0 2px 16px rgba(0,169,202,0.1);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand-logo {
+  width: 34px; height: 34px;
+  background: var(--blue);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 17px;
+}
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+.brand-main {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 0.2px;
+}
+.brand-sub {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
+.nav-tabs { display: flex; gap: 4px; }
+.nav-tab {
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--text-mid);
+  transition: all 0.18s;
+  border: none;
+  background: transparent;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+.nav-tab:hover { background: var(--blue-xlight); color: var(--blue-dark); }
+.nav-tab.active { background: var(--blue); color: var(--white); }
+.nav-cfg {
+  padding: 8px 12px;
+  font-size: 15px;
+  color: var(--text-muted);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 8px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  transition: all 0.15s;
+}
+.nav-cfg:hover { background: var(--blue-xlight); color: var(--blue); }
+
+/* ─── PAGE SWITCH ─── */
+.page { display: none; }
+.page.active { display: block; }
+
+/* ─── HERO ─── */
+.hero {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 52px 28px 44px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 320px; height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,169,202,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -40px; left: -40px;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,169,202,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--blue-xlight);
+  color: var(--blue-dark);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 20px;
+  margin-bottom: 18px;
+  border: 1px solid var(--blue-light);
+}
+.hero-eyebrow::before {
+  content: '';
+  width: 6px; height: 6px;
+  background: var(--blue);
+  border-radius: 50%;
+}
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(30px, 5vw, 48px);
+  font-weight: 900;
+  color: var(--text);
+  line-height: 1.15;
+  margin-bottom: 10px;
+}
+.hero-title span { color: var(--blue); }
+.hero-desc {
+  font-size: 15px;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+/* ─── EVENTS ─── */
+.events-wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 36px 24px 72px;
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+}
+.event-count {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 22px;
+}
+
+.event-section { margin-bottom: 44px; }
+.section-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--border);
+}
+.section-label-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+}
+.section-label-count {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--blue-dark);
+  background: var(--blue-xlight);
+  padding: 3px 10px;
+  border-radius: 12px;
+}
+.section-this-week .section-label-title { color: var(--blue-dark); }
+.section-this-week .section-label-row { border-color: var(--blue); }
+.section-past { opacity: 0.7; }
+.section-past .section-label-title { color: var(--text-muted); }
+.img-upload-area {
+  width: 100%;
+  height: 160px;
+  border: 2px dashed var(--border);
+  border-radius: 9px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.15s, background 0.15s;
+  position: relative;
+  overflow: hidden;
+  background: var(--off-white);
+}
+.img-upload-area:hover { border-color: var(--blue); background: var(--blue-xlight); }
+.img-upload-area.has-image { border-style: solid; border-color: var(--blue); }
+.img-upload-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+}
+.img-upload-status {
+  font-size: 12px;
+  margin-top: 6px;
+  font-weight: 500;
+  min-height: 18px;
+}
+.img-upload-status.uploading { color: var(--blue); }
+.img-upload-status.done { color: #0ea86e; }
+.img-upload-status.err { color: #c93a20; }
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1.5px solid var(--border);
+  background: var(--off-white);
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: all 0.15s;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+.download-btn:hover { border-color: var(--blue); color: var(--blue-dark); background: var(--blue-xlight); }
+.status-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 7px;
+  border: 1.5px solid var(--border);
+  background: var(--off-white);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+.status-btn:hover { border-color: var(--blue); color: var(--blue-dark); background: var(--blue-xlight); }
+.status-btn.unlocked {
+  border-color: #0ea86e;
+  color: #0a7a50;
+  background: #e8faf3;
+  text-decoration: none;
+}
+.status-row { margin-top: 2px; }
+
+/* CARD */
+.event-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  display: flex;
+  flex-direction: column;
+}
+.event-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+.card-img-wrap {
+  width: 100%;
+  height: 168px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--blue-deep) 0%, var(--blue) 100%);
+  flex-shrink: 0;
+}
+.card-img-wrap img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+.event-card:hover .card-img-wrap img { transform: scale(1.04); }
+.card-img-placeholder {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 44px;
+  background: linear-gradient(135deg, var(--blue-deep) 0%, var(--blue) 100%);
+}
+
+.card-date-badge {
+  position: absolute;
+  top: 12px; left: 12px;
+  background: var(--white);
+  border-radius: 8px;
+  padding: 6px 10px;
+  text-align: center;
+  min-width: 44px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+.badge-month {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--blue);
+  line-height: 1;
+}
+.badge-day {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.1;
+}
+
+.card-tags-overlay {
+  position: absolute;
+  bottom: 10px; right: 10px;
+  display: flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end;
+}
+.card-tag {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  backdrop-filter: blur(4px);
+}
+.tag-member  { background: rgba(0,169,202,0.85); color: #fff; }
+.tag-new     { background: rgba(255,140,50,0.9); color: #fff; }
+.tag-open    { background: rgba(20,180,100,0.85); color: #fff; }
+.tag-limited { background: rgba(130,80,200,0.85); color: #fff; }
+.tag-default { background: rgba(255,255,255,0.85); color: var(--text); }
+
+.card-body {
+  padding: 18px 18px 14px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+.card-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 14px;
+  flex: 1;
+}
+.meta-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 12.5px;
+  color: var(--text-mid);
+  line-height: 1.4;
+}
+.meta-icon {
+  font-size: 13px;
+  flex-shrink: 0;
+  margin-top: 1px;
+  width: 15px;
+}
+.card-divider {
+  height: 1px;
+  background: var(--border);
+  margin-bottom: 12px;
+}
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.price-wrap {}
+.price-amount {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--blue-dark);
+}
+.price-free {
+  font-size: 15px;
+  font-weight: 700;
+  color: #0ea86e;
+}
+.deadline-txt {
+  font-size: 11px;
+  color: #e05a20;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.reg-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: var(--blue);
+  color: var(--white);
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.12s;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.reg-btn:hover { background: var(--blue-dark); transform: scale(1.03); }
+.reg-btn.btn-free { background: #0ea86e; }
+.reg-btn.btn-free:hover { background: #0b8e5c; }
+.reg-btn.btn-disabled {
+  background: var(--blue-xlight);
+  color: var(--text-muted);
+  cursor: default;
+  transform: none;
+  pointer-events: none;
+}
+
+/* EMPTY / LOADING */
+.state-box {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 80px 20px;
+  color: var(--text-muted);
+}
+.state-icon { font-size: 52px; margin-bottom: 16px; }
+.state-box h3 { font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+.state-box p { font-size: 14px; }
+
+/* ─── FORM PAGE ─── */
+.form-wrap {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 44px 24px 80px;
+}
+.form-heading {
+  margin-bottom: 28px;
+}
+.form-heading h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 900;
+  margin-bottom: 6px;
+}
+.form-heading p { font-size: 14px; color: var(--text-muted); }
+
+/* SETUP BANNER */
+.setup-banner {
+  background: #fffbec;
+  border: 1px solid #f0d870;
+  border-left: 4px solid #e0b800;
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin-bottom: 22px;
+  display: none;
+}
+.setup-banner.visible { display: block; }
+.setup-banner strong { font-size: 13.5px; color: #7a5500; display: block; margin-bottom: 4px; }
+.setup-banner span { font-size: 12.5px; color: #9a6e00; }
+
+/* PASSWORD GATE */
+.pwd-gate {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--blue);
+  border-radius: var(--radius);
+  padding: 44px 32px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+.pwd-lock { font-size: 40px; margin-bottom: 14px; }
+.pwd-gate h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px; font-weight: 700;
+  margin-bottom: 6px;
+}
+.pwd-gate p { font-size: 14px; color: var(--text-muted); margin-bottom: 24px; }
+.pwd-row {
+  display: flex; gap: 10px;
+  max-width: 340px; margin: 0 auto;
+}
+.pwd-row input {
+  flex: 1;
+  padding: 11px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-size: 15px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.pwd-row input:focus { border-color: var(--blue); }
+.pwd-err { font-size: 12.5px; color: #d0400a; margin-top: 10px; font-weight: 500; }
+
+/* FORM CARD */
+.form-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 34px;
+  box-shadow: var(--shadow);
+  display: none;
+}
+.form-card.visible { display: block; }
+
+.fsec { margin-bottom: 32px; }
+.fsec-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--blue);
+  padding-bottom: 10px;
+  border-bottom: 1.5px solid var(--blue-light);
+  margin-bottom: 18px;
+}
+.frow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.frow.full { grid-template-columns: 1fr; }
+
+.field { display: flex; flex-direction: column; gap: 5px; }
+.field label { font-size: 13px; font-weight: 600; color: var(--text); }
+.field label .req { color: var(--blue); margin-left: 2px; }
+.field input, .field select, .field textarea {
+  padding: 10px 13px;
+  border: 1.5px solid var(--border);
+  border-radius: 9px;
+  font-size: 14px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--text);
+  background: var(--white);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(0,169,202,0.1);
+}
+.field textarea { resize: vertical; min-height: 88px; line-height: 1.55; }
+.field .hint { font-size: 11.5px; color: var(--text-muted); }
+
+/* TAG CHECKBOXES */
+.tags-wrap { display: flex; gap: 8px; flex-wrap: wrap; }
+.tag-pill {
+  display: flex; align-items: center; gap: 5px;
+  padding: 7px 13px;
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 13px; font-weight: 500;
+  transition: all 0.15s;
+  user-select: none;
+}
+.tag-pill input { display: none; }
+.tag-pill:hover { border-color: var(--blue); color: var(--blue); }
+.tag-pill.checked {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: var(--white);
+}
+
+/* RADIO CARDS */
+.radio-wrap { display: flex; gap: 10px; flex-wrap: wrap; }
+.r-card {
+  flex: 1; min-width: 130px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.15s;
+  user-select: none;
+}
+.r-card input { display: none; }
+.r-card-title { font-size: 13.5px; font-weight: 600; }
+.r-card-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 3px; }
+.r-card:hover { border-color: var(--blue); }
+.r-card.checked { border-color: var(--blue); background: var(--blue-xlight); }
+.r-card.checked .r-card-title { color: var(--blue-dark); }
+
+/* SUBMIT */
+.submit-row {
+  padding-top: 22px;
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  border-top: 1px solid var(--border);
+}
+.submit-note { font-size: 12px; color: var(--text-muted); }
+
+/* BUTTONS */
+.btn {
+  padding: 10px 22px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  transition: all 0.15s;
+}
+.btn-primary { background: var(--blue); color: var(--white); }
+.btn-primary:hover { background: var(--blue-dark); }
+.btn-primary:disabled { background: var(--blue-light); color: var(--white); cursor: not-allowed; }
+.btn-ghost { background: transparent; color: var(--text-mid); border: 1.5px solid var(--border); }
+.btn-ghost:hover { border-color: var(--text-mid); color: var(--text); }
+
+/* ─── MODAL ─── */
+.overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,40,55,0.45);
+  z-index: 500;
+  display: none; align-items: center; justify-content: center;
+  padding: 20px;
+  backdrop-filter: blur(3px);
+}
+.overlay.open { display: flex; }
+.modal {
+  background: var(--white);
+  border-radius: var(--radius);
+  border-top: 4px solid var(--blue);
+  padding: 32px;
+  width: 100%; max-width: 500px;
+  box-shadow: 0 20px 60px rgba(0,40,55,0.2);
+  max-height: 90vh; overflow-y: auto;
+}
+.modal h2 { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+.modal p { font-size: 13px; color: var(--text-muted); margin-bottom: 18px; line-height: 1.6; }
+.modal .field { margin-bottom: 14px; }
+.modal-foot { display: flex; gap: 10px; justify-content: flex-end; margin-top: 22px; }
+.cfg-status {
+  font-size: 12.5px; font-weight: 500;
+  padding: 8px 12px; border-radius: 7px; margin-bottom: 14px;
+}
+.cfg-ok { background: #e6faf2; color: #0b7a4e; }
+.cfg-miss { background: #fff7e6; color: #9a5e00; }
+
+/* ─── TOAST ─── */
+.toast {
+  position: fixed; bottom: 28px; left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  background: var(--text);
+  color: var(--white);
+  padding: 12px 22px;
+  border-radius: 10px;
+  font-size: 13.5px; font-weight: 600;
+  opacity: 0; pointer-events: none;
+  transition: all 0.28s;
+  z-index: 1000;
+  white-space: nowrap;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.toast.success { background: #0ea86e; }
+.toast.error { background: #c93a20; }
+
+.delete-btn {
+  display: none;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1.5px solid #fcc;
+  background: #fff5f5;
+  color: #c93a20;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.15s;
+  line-height: 1;
+}
+.delete-btn:hover { background: #c93a20; border-color: #c93a20; }
+body.admin-mode .delete-btn { display: inline-flex; align-items: center; justify-content: center; }
+.admin-bar {
+  display: none;
+  background: #fff5e6;
+  border-bottom: 2px solid #f0a030;
+  padding: 8px 28px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #9a5e00;
+  align-items: center;
+  justify-content: space-between;
+}
+body.admin-mode .admin-bar { display: flex; }
+
+/* ─── CUSTOM DATE/TIME PICKER ─── */
+.custom-date-wrap, .custom-time-wrap { position: relative; }
+
+.custom-date-display, .custom-time-display {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 13px;
+  border: 1.5px solid var(--border);
+  border-radius: 9px;
+  background: var(--white);
+  cursor: pointer;
+  font-size: 14px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  user-select: none;
+}
+.custom-date-display:hover, .custom-time-display:hover,
+.custom-date-display.open, .custom-time-display.open {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(0,169,202,0.1);
+}
+.custom-date-picker {
+  display: none; position: absolute;
+  top: calc(100% + 6px); left: 0;
+  background: var(--white);
+  border: 1.5px solid var(--blue-light);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0,169,202,0.15);
+  z-index: 300; width: 300px; overflow: hidden;
+}
+.custom-date-picker.open { display: block; }
+.dp-header {
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--blue); padding: 12px 16px;
+}
+.dp-title { font-size: 14px; font-weight: 700; color: var(--white); }
+.dp-nav {
+  background: rgba(255,255,255,0.2); border: none; color: var(--white);
+  width: 28px; height: 28px; border-radius: 8px; font-size: 18px;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: background 0.15s; font-family: 'Plus Jakarta Sans', sans-serif; line-height: 1;
+}
+.dp-nav:hover { background: rgba(255,255,255,0.35); }
+.dp-weekdays {
+  display: grid; grid-template-columns: repeat(7, 1fr);
+  padding: 8px 10px 4px; gap: 2px;
+}
+.dp-weekdays span {
+  text-align: center; font-size: 11px; font-weight: 700;
+  color: var(--text-muted); padding: 4px 0;
+}
+.dp-days {
+  display: grid; grid-template-columns: repeat(7, 1fr);
+  padding: 4px 10px 12px; gap: 3px;
+}
+.dp-day {
+  text-align: center; padding: 7px 2px; font-size: 13px; font-weight: 500;
+  border-radius: 8px; cursor: pointer; transition: all 0.12s; color: var(--text);
+}
+.dp-day:hover { background: var(--blue-xlight); color: var(--blue-dark); }
+.dp-day.today { color: var(--blue); font-weight: 700; }
+.dp-day.selected { background: var(--blue); color: var(--white); }
+.dp-day.other-month { color: var(--text-muted); opacity: 0.4; }
+.custom-time-picker {
+  display: none; position: absolute;
+  top: calc(100% + 6px); left: 0;
+  background: var(--white);
+  border: 1.5px solid var(--blue-light);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0,169,202,0.15);
+  z-index: 300; overflow: hidden; min-width: 160px;
+}
+.custom-time-picker.open { display: block; }
+.tp-cols { display: flex; align-items: center; padding: 8px; }
+.tp-sep { font-size: 20px; font-weight: 700; color: var(--blue); padding: 0 4px; align-self: center; }
+.tp-col {
+  display: flex; flex-direction: column;
+  max-height: 200px; overflow-y: auto;
+  scrollbar-width: thin; scrollbar-color: var(--blue-light) transparent; flex: 1;
+}
+.tp-col::-webkit-scrollbar { width: 4px; }
+.tp-col::-webkit-scrollbar-thumb { background: var(--blue-light); border-radius: 4px; }
+.tp-item {
+  padding: 8px 12px; font-size: 14px; font-weight: 500;
+  text-align: center; cursor: pointer; border-radius: 8px;
+  transition: all 0.12s; color: var(--text);
+}
+.tp-item:hover { background: var(--blue-xlight); color: var(--blue-dark); }
+.tp-item.selected { background: var(--blue); color: var(--white); }
+
+@media (max-width: 560px) {
+  nav { padding: 0 14px; }
+  .hero { padding: 38px 16px 32px; }
+  .frow { grid-template-columns: 1fr; }
+  .form-card { padding: 20px 16px; }
+  .pwd-gate { padding: 32px 18px; }
+  .events-wrap { padding: 24px 14px 60px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="brand">
+    <span class="brand-main">煉鋼廠活動佈告欄</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:4px;">
+    <div class="nav-tabs">
+      <button class="nav-tab active" onclick="showPage('listing',this)">所有活動</button>
+      <button class="nav-tab" onclick="showPage('submit',this)">上架活動</button>
+    </div>
+    <button class="nav-cfg" id="adminToggleBtn" onclick="toggleAdminMode()" title="管理員模式" style="display:none">🗑 管理</button>
+    <button class="nav-cfg" onclick="openAdminLogin()" title="管理員登入">🔐</button>
+    <button class="nav-cfg" onclick="openCfg()" title="設定">⚙</button>
+  </div>
+</nav>
+
+<!-- STATUS LINK PASSWORD MODAL -->
+<div class="overlay" id="statusOverlay">
+  <div class="modal" style="max-width:380px">
+    <h2>📊 查看報名狀況</h2>
+    <p>此連結僅供內部使用，請輸入查看密碼</p>
+    <div class="field">
+      <label>查看密碼</label>
+      <input type="password" id="statusPwdInput" placeholder="輸入密碼" onkeydown="if(event.key==='Enter')checkStatusPwd()">
+    </div>
+    <div class="pwd-err" id="statusPwdErr" style="margin-top:6px"></div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="document.getElementById('statusOverlay').classList.remove('open')">取消</button>
+      <button class="btn btn-primary" onclick="checkStatusPwd()">確認</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN LOGIN MODAL -->
+<div class="overlay" id="adminOverlay">
+  <div class="modal" style="max-width:380px">
+    <h2>🔐 管理員登入</h2>
+    <p>輸入管理員密碼以開啟刪除功能</p>
+    <div class="field">
+      <label>管理員密碼</label>
+      <input type="password" id="adminPwdInput" placeholder="輸入密碼" onkeydown="if(event.key==='Enter')checkAdminPwd()">
+    </div>
+    <div class="pwd-err" id="adminPwdErr" style="margin-top:6px"></div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeAdminLogin()">取消</button>
+      <button class="btn btn-primary" onclick="checkAdminPwd()">登入</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN BAR -->
+<div class="admin-bar" id="adminBar">
+  <span>🔐 管理員模式 — 點卡片右下角 🗑 可刪除活動</span>
+  <button class="btn btn-ghost" style="font-size:12px;padding:5px 12px" onclick="exitAdminMode()">退出管理</button>
+</div>
+
+<!-- ═══ LISTING PAGE ═══ -->
+<div id="page-listing" class="page active">
+  <div class="hero">
+    <h1 class="hero-title">煉鋼廠<span>活動</span>佈告欄</h1>
+    <p class="hero-desc">所有即將到來的活動，一個地方看清楚</p>
+  </div>
+
+  <div class="events-wrap">
+    <div class="section-header">
+      <div class="section-title">活動總覽</div>
+      <div class="event-count" id="eventCount"></div>
+    </div>
+    <div id="eventsContainer"></div>
+  </div>
+</div>
+
+<!-- ═══ SUBMIT PAGE ═══ -->
+<div id="page-submit" class="page">
+  <div class="form-wrap">
+    <div class="form-heading">
+      <h1>上架活動</h1>
+      <p>填寫完成後，活動自動同步至公告頁與 Google Calendar</p>
+    </div>
+
+    <div class="setup-banner" id="setupBanner">
+      <strong>⚠️ 尚未設定 API 金鑰</strong>
+      <span>請點右上角 ⚙ 完成設定，活動才能正確儲存與同步。</span>
+    </div>
+
+    <!-- PASSWORD GATE -->
+    <div class="pwd-gate" id="pwdGate">
+      <div class="pwd-lock">🔒</div>
+      <h2>輸入上架密碼</h2>
+      <p>僅供煉鋼廠夥伴使用</p>
+      <div class="pwd-row">
+        <input type="password" id="pwdInput" placeholder="輸入密碼" onkeydown="if(event.key==='Enter')checkPwd()">
+        <button class="btn btn-primary" onclick="checkPwd()">進入</button>
+      </div>
+      <div class="pwd-err" id="pwdErr"></div>
+    </div>
+
+    <!-- FORM -->
+    <form class="form-card" id="eventForm">
+
+      <div class="fsec">
+        <div class="fsec-label">活動基本資訊</div>
+        <div class="frow full">
+          <div class="field">
+            <label>活動名稱 <span class="req">*</span></label>
+            <input type="text" id="f-title" placeholder="例：煉鋼廠招募說明會" required>
+          </div>
+        </div>
+        <div class="frow full">
+          <div class="field">
+            <label>活動日期 <span class="req">*</span></label>
+            <div class="custom-date-wrap">
+              <div class="custom-date-display" id="dateDisplay" onclick="toggleDatePicker()">
+                <span id="dateDisplayText" style="color:var(--text-muted)">選擇日期</span>
+                <span style="font-size:16px">📅</span>
+              </div>
+              <input type="hidden" id="f-date">
+              <div class="custom-date-picker" id="datePicker">
+                <div class="dp-header">
+                  <button type="button" class="dp-nav" onclick="changeMonth(-1)">‹</button>
+                  <span class="dp-title" id="dpTitle"></span>
+                  <button type="button" class="dp-nav" onclick="changeMonth(1)">›</button>
+                </div>
+                <div class="dp-weekdays">
+                  <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+                </div>
+                <div class="dp-days" id="dpDays"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="frow">
+          <div class="field">
+            <label>開始時間 <span class="req">*</span></label>
+            <div class="custom-time-wrap">
+              <div class="custom-time-display" id="startDisplay" onclick="toggleTimePicker('start')">
+                <span id="startDisplayText" style="color:var(--text-muted)">選擇時間</span>
+                <span style="font-size:15px">🕐</span>
+              </div>
+              <input type="hidden" id="f-start">
+              <div class="custom-time-picker" id="startPicker">
+                <div class="tp-cols">
+                  <div class="tp-col" id="startHourCol"></div>
+                  <div class="tp-sep">:</div>
+                  <div class="tp-col" id="startMinCol"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="field">
+            <label>結束時間</label>
+            <div class="custom-time-wrap">
+              <div class="custom-time-display" id="endDisplay" onclick="toggleTimePicker('end')">
+                <span id="endDisplayText" style="color:var(--text-muted)">選擇時間</span>
+                <span style="font-size:15px">🕐</span>
+              </div>
+              <input type="hidden" id="f-end">
+              <div class="custom-time-picker" id="endPicker">
+                <div class="tp-cols">
+                  <div class="tp-col" id="endHourCol"></div>
+                  <div class="tp-sep">:</div>
+                  <div class="tp-col" id="endMinCol"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="frow full">
+          <div class="field">
+            <label>場地 <span class="req">*</span></label>
+            <input type="text" id="f-location" placeholder="例：台北市信義區 XX 號" required>
+          </div>
+        </div>
+        <div class="frow full">
+          <div class="field">
+            <label>活動圖片</label>
+            <div class="img-upload-area" id="imgUploadArea" onclick="document.getElementById('f-image-file').click()">
+              <div class="img-upload-placeholder" id="imgPlaceholder">
+                <span style="font-size:28px">🖼</span>
+                <span style="font-size:13px;font-weight:600;color:var(--text-mid)">點擊上傳圖片</span>
+                <span style="font-size:11.5px;color:var(--text-muted)">支援 JPG、PNG、GIF</span>
+              </div>
+              <img id="imgPreview" style="display:none;width:100%;height:100%;object-fit:cover;border-radius:9px">
+            </div>
+            <input type="file" id="f-image-file" accept="image/*" style="display:none" onchange="previewImage(this)">
+            <div class="img-upload-status" id="imgStatus"></div>
+          </div>
+        </div>
+        <div class="frow full">
+          <div class="field">
+            <label>活動文案 <span class="req">*</span></label>
+            <textarea id="f-desc" placeholder="活動內容、注意事項、攜帶物品..." required></textarea>
+          </div>
+        </div>
+        <div class="frow">
+          <div class="field">
+            <label>活動費用/人 <span class="req">*</span></label>
+            <input type="text" id="f-price" placeholder="例：300 / 免費" required>
+          </div>
+          <div class="field">
+            <label>活動負責人 <span class="req">*</span></label>
+            <input type="text" id="f-host" placeholder="你的名字" required>
+          </div>
+        </div>
+      </div>
+
+      <div class="fsec">
+        <div class="fsec-label">報名方式</div>
+        <div class="radio-wrap" id="regTypeWrap">
+          <label class="r-card" onclick="pickReg(this)">
+            <input type="radio" name="regType" value="報名連結">
+            <div class="r-card-title">報名連結</div>
+            <div class="r-card-sub">提供線上報名連結</div>
+          </label>
+          <label class="r-card" onclick="pickReg(this)">
+            <input type="radio" name="regType" value="群組回報">
+            <div class="r-card-title">群組回報</div>
+            <div class="r-card-sub">在 LINE 群組回報參加</div>
+          </label>
+        </div>
+        <div id="regLinkSec" style="display:none;margin-top:14px">
+          <div class="field">
+            <label>活動報名連結</label>
+            <input type="url" id="f-reglink" placeholder="https://...">
+          </div>
+        </div>
+      </div>
+
+      <div class="fsec">
+        <div class="fsec-label">報名狀況追蹤（內部用）</div>
+        <div class="frow full">
+          <div class="field">
+            <label>活動報名狀況連結</label>
+            <input type="url" id="f-status" placeholder="Airtable / Google Sheet 連結（選填）">
+            <span class="hint">僅管理員可見，方便追蹤報名人數</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="submit-row">
+        <button type="button" class="btn btn-primary" id="submitBtn" onclick="submitEvent()">上架活動 + 同步行事曆</button>
+        <button type="button" class="btn btn-ghost" onclick="debugTest()">🔧 測試連線</button>
+        <span class="submit-note">填寫後自動同步到 Google Calendar</span>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- CONFIG MODAL -->
+<div class="overlay" id="cfgOverlay">
+  <div class="modal">
+    <h2>⚙ API 設定</h2>
+    <p>設定存在瀏覽器本機，不會上傳任何伺服器。每台裝置各需設定一次。</p>
+    <div id="cfgStatus"></div>
+    <div class="field"><label>上架密碼</label><input type="text" id="cfg-pw" placeholder="設定團隊共用密碼"></div>
+    <div class="field"><label>Airtable API Key</label><input type="password" id="cfg-at-key" placeholder="patXXXXXXXXXXXXXX"></div>
+    <div class="field"><label>Airtable Base ID</label><input type="text" id="cfg-at-base" placeholder="appXXXXXXXXXXXXXX"></div>
+    <div class="field"><label>Airtable Table Name</label><input type="text" id="cfg-at-table" placeholder="Events"></div>
+    <div class="field">
+      <label>Google Calendar ID</label>
+      <input type="text" id="cfg-gc-id" placeholder="xxxxx@group.calendar.google.com">
+      <span class="hint" style="font-size:11.5px;color:var(--text-muted);margin-top:3px">Calendar 設定 → 整合應用程式 → Calendar ID</span>
+    </div>
+    <div class="field">
+      <label>Apps Script Web App URL</label>
+      <input type="text" id="cfg-gas-url" placeholder="https://script.google.com/macros/s/...">
+      <span class="hint" style="font-size:11.5px;color:var(--text-muted);margin-top:3px">部署 Apps Script 後取得的網址</span>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeCfg()">取消</button>
+      <button class="btn btn-primary" onclick="saveCfg()">儲存設定</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ─── CONFIG ───
+const LS = {
+  get: k => localStorage.getItem('sc_'+k) || '',
+  set: (k,v) => localStorage.setItem('sc_'+k, v),
+};
+const getCfg = () => ({
+  pw:      LS.get('pw'),
+  atKey:   LS.get('atKey'),
+  atBase:  LS.get('atBase'),
+  atTable: LS.get('atTable') || 'Events',
+  gcId:    LS.get('gcId'),
+  gasUrl:  LS.get('gasUrl'),
+});
+
+function openCfg() {
+  const c = getCfg();
+  document.getElementById('cfg-pw').value      = c.pw;
+  document.getElementById('cfg-at-key').value  = c.atKey;
+  document.getElementById('cfg-at-base').value = c.atBase;
+  document.getElementById('cfg-at-table').value= c.atTable;
+  document.getElementById('cfg-gc-id').value   = c.gcId;
+  document.getElementById('cfg-gas-url').value = c.gasUrl;
+  const ok = c.atKey && c.atBase;
+  document.getElementById('cfgStatus').innerHTML = ok
+    ? '<div class="cfg-status cfg-ok">✓ Airtable 設定完成</div>'
+    : '<div class="cfg-status cfg-miss">⚠ 請填入 Airtable 設定</div>';
+  document.getElementById('cfgOverlay').classList.add('open');
+}
+function closeCfg() { document.getElementById('cfgOverlay').classList.remove('open'); }
+function saveCfg() {
+  LS.set('pw',      document.getElementById('cfg-pw').value.trim());
+  LS.set('atKey',   document.getElementById('cfg-at-key').value.trim());
+  LS.set('atBase',  document.getElementById('cfg-at-base').value.trim());
+  LS.set('atTable', document.getElementById('cfg-at-table').value.trim() || 'Events');
+  LS.set('gcId',    document.getElementById('cfg-gc-id').value.trim());
+  LS.set('gasUrl',  document.getElementById('cfg-gas-url').value.trim());
+  closeCfg();
+  toast('設定已儲存 ✓', 'success');
+  checkBanner();
+}
+function checkBanner() {
+  const c = getCfg();
+  const missing = !c.atKey || !c.atBase;
+  document.getElementById('setupBanner').classList.toggle('visible', missing);
+}
+
+// ─── NAV ───
+function showPage(id, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  if (btn) btn.classList.add('active');
+  if (id === 'listing') loadEvents();
+  if (id === 'submit') checkBanner();
+}
+
+// ─── PASSWORD ───
+function checkPwd() {
+  const val = document.getElementById('pwdInput').value;
+  const pwd = getCfg().pw || 'shopcom2024';
+  if (val === pwd) {
+    document.getElementById('pwdGate').style.display = 'none';
+    document.getElementById('eventForm').classList.add('visible');
+  } else {
+    document.getElementById('pwdErr').textContent = '密碼錯誤，請再試一次';
+    document.getElementById('pwdInput').value = '';
+  }
+}
+
+// ─── FORM INTERACTIONS ───
+function toggleTag(el) {
+  const cb = el.querySelector('input');
+  cb.checked = !cb.checked;
+  el.classList.toggle('checked', cb.checked);
+}
+function pickReg(el) {
+  document.querySelectorAll('.r-card').forEach(r => r.classList.remove('checked'));
+  el.classList.add('checked');
+  el.querySelector('input').checked = true;
+  document.getElementById('regLinkSec').style.display =
+    el.querySelector('input').value === '報名連結' ? 'block' : 'none';
+}
+
+async function debugTest() {
+  const c = getCfg();
+  toast('測試中...', '');
+  console.log('Config:', { atKey: c.atKey?.slice(0,10)+'...', atBase: c.atBase, atTable: c.atTable });
+  try {
+    const url = `https://api.airtable.com/v0/${c.atBase}/${encodeURIComponent(c.atTable)}?maxRecords=1`;
+    console.log('Testing URL:', url);
+    const res = await fetch(url, {
+      headers: { 'Authorization': `Bearer ${c.atKey}` }
+    });
+    const json = await res.json();
+    console.log('Response:', json);
+    if (res.ok) {
+      toast('✓ Airtable 連線成功！', 'success');
+    } else {
+      toast('Airtable 錯誤：' + (json.error?.message || res.status), 'error');
+    }
+  } catch(err) {
+    console.error('Error:', err);
+    toast('連線失敗：' + err.message, 'error');
+  }
+}
+
+// ─── CUSTOM DATE PICKER ───
+let dpYear, dpMonth, selectedDate = '';
+
+function initDatePicker() {
+  const now = new Date();
+  dpYear = now.getFullYear();
+  dpMonth = now.getMonth();
+  renderCalendar();
+}
+
+function toggleDatePicker() {
+  const picker = document.getElementById('datePicker');
+  const display = document.getElementById('dateDisplay');
+  const isOpen = picker.classList.contains('open');
+  closeAllPickers();
+  if (!isOpen) { picker.classList.add('open'); display.classList.add('open'); }
+}
+
+function changeMonth(dir) {
+  dpMonth += dir;
+  if (dpMonth > 11) { dpMonth = 0; dpYear++; }
+  if (dpMonth < 0)  { dpMonth = 11; dpYear--; }
+  renderCalendar();
+}
+
+function renderCalendar() {
+  const months = ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+  document.getElementById('dpTitle').textContent = `${dpYear} 年 ${months[dpMonth]}`;
+  const firstDay = new Date(dpYear, dpMonth, 1).getDay();
+  const daysInMonth = new Date(dpYear, dpMonth + 1, 0).getDate();
+  const daysInPrev = new Date(dpYear, dpMonth, 0).getDate();
+  const today = new Date().toISOString().split('T')[0];
+  let html = '';
+  for (let i = firstDay - 1; i >= 0; i--) {
+    html += `<div class="dp-day other-month">${daysInPrev - i}</div>`;
+  }
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dateStr = `${dpYear}-${String(dpMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const cls = [
+      'dp-day',
+      dateStr === today ? 'today' : '',
+      dateStr === selectedDate ? 'selected' : '',
+    ].filter(Boolean).join(' ');
+    html += `<div class="${cls}" onclick="selectDate('${dateStr}')">${d}</div>`;
+  }
+  const remaining = 42 - firstDay - daysInMonth;
+  for (let d = 1; d <= remaining; d++) {
+    html += `<div class="dp-day other-month">${d}</div>`;
+  }
+  document.getElementById('dpDays').innerHTML = html;
+}
+
+function selectDate(dateStr) {
+  selectedDate = dateStr;
+  document.getElementById('f-date').value = dateStr;
+  const d = new Date(dateStr + 'T00:00:00');
+  const days = ['日','一','二','三','四','五','六'];
+  const months = ['1','2','3','4','5','6','7','8','9','10','11','12'];
+  document.getElementById('dateDisplayText').textContent =
+    `${d.getFullYear()} / ${months[d.getMonth()]} / ${d.getDate()} (${days[d.getDay()]})`;
+  document.getElementById('dateDisplayText').style.color = 'var(--text)';
+  renderCalendar();
+  closeAllPickers();
+}
+
+// ─── CUSTOM TIME PICKER ───
+let selectedHour = { start: -1, end: -1 };
+let selectedMin  = { start: -1, end: -1 };
+
+function initTimePicker(which) {
+  const hourCol = document.getElementById(`${which}HourCol`);
+  const minCol  = document.getElementById(`${which}MinCol`);
+  let hHtml = '', mHtml = '';
+  for (let h = 0; h < 24; h++) {
+    hHtml += `<div class="tp-item" id="${which}H${h}" onclick="selectHour('${which}',${h})">${String(h).padStart(2,'0')}</div>`;
+  }
+  for (let m = 0; m < 60; m += 5) {
+    mHtml += `<div class="tp-item" id="${which}M${m}" onclick="selectMin('${which}',${m})">${String(m).padStart(2,'0')}</div>`;
+  }
+  hourCol.innerHTML = hHtml;
+  minCol.innerHTML  = mHtml;
+}
+
+function toggleTimePicker(which) {
+  const picker  = document.getElementById(`${which}Picker`);
+  const display = document.getElementById(`${which}Display`);
+  const isOpen  = picker.classList.contains('open');
+  closeAllPickers();
+  if (!isOpen) {
+    if (!document.getElementById(`${which}HourCol`).innerHTML) initTimePicker(which);
+    picker.classList.add('open');
+    display.classList.add('open');
+  }
+}
+
+function selectHour(which, h) {
+  selectedHour[which] = h;
+  document.querySelectorAll(`[id^="${which}H"]`).forEach(el => el.classList.remove('selected'));
+  document.getElementById(`${which}H${h}`).classList.add('selected');
+  updateTimeDisplay(which);
+}
+function selectMin(which, m) {
+  selectedMin[which] = m;
+  document.querySelectorAll(`[id^="${which}M"]`).forEach(el => el.classList.remove('selected'));
+  document.getElementById(`${which}M${m}`).classList.add('selected');
+  updateTimeDisplay(which);
+  if (selectedHour[which] >= 0) closeAllPickers();
+}
+function updateTimeDisplay(which) {
+  const h = selectedHour[which];
+  const m = selectedMin[which];
+  if (h < 0) return;
+  const mStr = m >= 0 ? String(m).padStart(2,'0') : '00';
+  const timeVal = `${String(h).padStart(2,'0')}:${mStr}`;
+  document.getElementById(`f-${which === 'start' ? 'start' : 'end'}`).value = timeVal;
+  document.getElementById(`${which}DisplayText`).textContent = timeVal;
+  document.getElementById(`${which}DisplayText`).style.color = 'var(--text)';
+}
+
+function closeAllPickers() {
+  document.querySelectorAll('.custom-date-picker, .custom-time-picker').forEach(p => p.classList.remove('open'));
+  document.querySelectorAll('.custom-date-display, .custom-time-display').forEach(d => d.classList.remove('open'));
+}
+
+// Close pickers when clicking outside
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.custom-date-wrap') && !e.target.closest('.custom-time-wrap')) {
+    closeAllPickers();
+  }
+});
+
+
+let uploadedImgUrl = '';
+
+function previewImage(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const preview = document.getElementById('imgPreview');
+  const placeholder = document.getElementById('imgPlaceholder');
+  const area = document.getElementById('imgUploadArea');
+  const reader = new FileReader();
+  reader.onload = e => {
+    preview.src = e.target.result;
+    preview.style.display = 'block';
+    placeholder.style.display = 'none';
+    area.classList.add('has-image');
+  };
+  reader.readAsDataURL(file);
+}
+
+async function uploadToCloudinary(file) {
+  const status = document.getElementById('imgStatus');
+  status.textContent = '上傳圖片中...';
+  status.className = 'img-upload-status uploading';
+
+  const cloudName   = 'dtofv43xl';
+  const uploadPreset = 'hzvh7oae';
+
+  const formData = new FormData();
+  formData.append('file', file);
+  formData.append('upload_preset', uploadPreset);
+
+  const res = await fetch(`https://api.cloudinary.com/v1_1/${cloudName}/image/upload`, {
+    method: 'POST',
+    body: formData
+  });
+  const json = await res.json();
+  if (json.error) throw new Error(json.error.message || 'Cloudinary 上傳失敗');
+  status.textContent = '✓ 圖片上傳成功';
+  status.className = 'img-upload-status done';
+  return json.secure_url;
+}
+
+// ─── AIRTABLE ───
+async function saveToAirtable(d) {
+  const c = getCfg();
+  if (!c.atKey || !c.atBase) throw new Error('Airtable 未設定');
+  const fields = {
+    '活動名稱':         d.title,
+    '開始時間': d.date && d.start ? `${d.date}T${d.start}:00.000+08:00` : '',
+    '結束時間': d.date && d.end   ? `${d.date}T${d.end}:00.000+08:00`   : '',
+    '場地':            d.location,
+    '活動文案':         d.desc || '',
+    '活動費用/人':      d.price || '免費',
+    '報名截止日期':     d.deadline || '',
+    '活動負責人':       d.host,
+    '報名方式':         d.regType || '',
+    '活動報名連結':     d.regLink || '',
+    '活動報名狀況連結': d.statusLink || '',
+  };
+  if (d.imgUrl) fields['活動圖片網址'] = d.imgUrl;
+  const res = await fetch(`https://api.airtable.com/v0/${c.atBase}/${encodeURIComponent(c.atTable)}`, {
+    method: 'POST',
+    headers: { 'Authorization': `Bearer ${c.atKey}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ fields })
+  });
+  if (!res.ok) { const e = await res.json(); throw new Error(e.error?.message || 'Airtable 失敗'); }
+  return res.json();
+}
+
+// ─── GOOGLE CALENDAR (via Apps Script) ───
+async function saveToCalendar(d) {
+  const c = getCfg();
+  if (!c.gasUrl) throw new Error('Apps Script URL 未設定');
+
+  const startDateTime = d.date && d.start ? `${d.date}T${d.start}:00+08:00` : '';
+  const endDateTime   = d.date && d.end   ? `${d.date}T${d.end}:00+08:00`   : '';
+
+  const desc = [
+    d.desc,
+    d.host    && `活動負責人：${d.host}`,
+    d.price   && `費用/人：${d.price}`,
+    d.regLink && `報名連結：${d.regLink}`,
+  ].filter(Boolean).join('\n');
+
+  try {
+    // Apps Script 用 no-cors 模式繞過 CORS
+    await fetch(c.gasUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify({
+        calendarId:    c.gcId,
+        title:         d.title,
+        startDateTime,
+        endDateTime,
+        location:      d.location || '',
+        description:   desc,
+        host:          d.host || '',
+        price:         d.price || '',
+        regLink:       d.regLink || '',
+      }),
+      mode: 'no-cors',
+    });
+    return { success: true };
+  } catch(err) {
+    throw new Error('Calendar 傳送失敗：' + err.message);
+  }
+}
+
+// ─── SUBMIT ───
+async function submitEvent() {
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true; btn.textContent = '上架中...';
+
+  // 驗證必填欄位
+  const title = document.getElementById('f-title').value.trim();
+  const date  = document.getElementById('f-date').value;
+  const start = document.getElementById('f-start').value;
+  const loc   = document.getElementById('f-location').value.trim();
+  const desc  = document.getElementById('f-desc').value.trim();
+  const host  = document.getElementById('f-host').value.trim();
+  const price = document.getElementById('f-price').value.trim();
+
+  if (!title) { toast('請填寫活動名稱', 'error'); btn.disabled=false; btn.textContent='上架活動 + 同步行事曆'; return; }
+  if (!date)  { toast('請選擇活動日期', 'error'); btn.disabled=false; btn.textContent='上架活動 + 同步行事曆'; return; }
+  if (!start) { toast('請選擇開始時間', 'error'); btn.disabled=false; btn.textContent='上架活動 + 同步行事曆'; return; }
+  if (!loc)   { toast('請填寫場地', 'error');     btn.disabled=false; btn.textContent='上架活動 + 同步行事曆'; return; }
+  if (!desc)  { toast('請填寫活動文案', 'error'); btn.disabled=false; btn.textContent='上架活動 + 同步行事曆'; return; }
+  if (!host)  { toast('請填寫活動負責人', 'error'); btn.disabled=false; btn.textContent='上架活動 + 同步行事曆'; return; }
+  if (!price) { toast('請填寫活動費用', 'error'); btn.disabled=false; btn.textContent='上架活動 + 同步行事曆'; return; }
+
+  // Upload image if selected
+  let imgUrl = '';
+  const imgFile = document.getElementById('f-image-file').files[0];
+  if (imgFile) {
+    try {
+      imgUrl = await uploadToCloudinary(imgFile);
+    } catch(err) {
+      const status = document.getElementById('imgStatus');
+      status.textContent = '圖片上傳失敗：' + err.message;
+      status.className = 'img-upload-status err';
+      btn.disabled = false; btn.textContent = '上架活動 + 同步行事曆';
+      return;
+    }
+  }
+
+  const d = {
+    title,
+    date,
+    start,
+    end:        document.getElementById('f-end').value,
+    deadline:   document.getElementById('f-deadline').value,
+    location:   loc,
+    imgUrl,
+    desc,
+    host,
+    price,
+    regType:    document.querySelector('input[name="regType"]:checked')?.value || '',
+    regLink:    document.getElementById('f-reglink').value.trim(),
+    statusLink: document.getElementById('f-status').value.trim(),
+  };
+
+  let atOk=false, gcOk=false, errs=[];
+  try { await saveToAirtable(d); atOk=true; } catch(err) { errs.push('Airtable: '+err.message); }
+
+  const c = getCfg();
+  if (c.gasUrl && c.gcId) {
+    try { await saveToCalendar(d); gcOk=true; } catch(err) { errs.push('Calendar: '+err.message); }
+  } else {
+    gcOk = true;
+  }
+
+  btn.disabled=false; btn.textContent='上架活動 + 同步行事曆';
+
+  if (atOk && gcOk) {
+    toast('✓ 活動已上架，行事曆已同步！','success');
+    document.getElementById('eventForm').reset();
+    document.querySelectorAll('.r-card').forEach(r=>r.classList.remove('checked'));
+    document.getElementById('regLinkSec').style.display='none';
+    document.getElementById('imgPreview').style.display='none';
+    document.getElementById('imgPlaceholder').style.display='flex';
+    document.getElementById('imgUploadArea').classList.remove('has-image');
+    document.getElementById('imgStatus').textContent='';
+    uploadedImgUrl = '';
+    // Reset custom pickers
+    selectedDate = '';
+    selectedHour = { start: -1, end: -1 };
+    selectedMin  = { start: -1, end: -1 };
+    document.getElementById('dateDisplayText').textContent = '選擇日期';
+    document.getElementById('dateDisplayText').style.color = 'var(--text-muted)';
+    document.getElementById('startDisplayText').textContent = '選擇時間';
+    document.getElementById('startDisplayText').style.color = 'var(--text-muted)';
+    document.getElementById('endDisplayText').textContent = '選擇時間';
+    document.getElementById('endDisplayText').style.color = 'var(--text-muted)';
+    document.getElementById('startHourCol').innerHTML = '';
+    document.getElementById('startMinCol').innerHTML = '';
+    document.getElementById('endHourCol').innerHTML = '';
+    document.getElementById('endMinCol').innerHTML = '';
+    initDatePicker();
+  } else if (atOk) {
+    toast('已存入 Airtable，但 Calendar 同步失敗','error');
+  } else if (gcOk) {
+    toast('Calendar 已同步，但 Airtable 失敗','error');
+  } else {
+    toast(errs[0]||'上架失敗','error');
+    console.error(errs);
+  }
+}
+
+// ─── LOAD EVENTS ───
+let allEvents = [];
+async function loadEvents() {
+  const container = document.getElementById('eventsContainer');
+  const c = getCfg();
+  if (!c.atKey || !c.atBase) {
+    container.innerHTML = `<div class="events-grid"><div class="state-box"><div class="state-icon">⚙️</div><h3>尚未設定 API</h3><p>請點右上角 ⚙ 完成設定</p></div></div>`;
+    document.getElementById('eventCount').textContent = '';
+    return;
+  }
+  container.innerHTML = `<div class="events-grid"><div class="state-box"><p>載入活動中...</p></div></div>`;
+  try {
+    const url = `https://api.airtable.com/v0/${c.atBase}/${encodeURIComponent(c.atTable)}?filterByFormula=NOT(%7B%E6%B4%BB%E5%8B%95%E5%90%8D%E7%A8%B1%7D%3D'')&sort%5B0%5D%5Bfield%5D=%E9%96%8B%E5%A7%8B%E6%99%82%E9%96%93&sort%5B0%5D%5Bdirection%5D=asc&pageSize=100`;
+    const res = await fetch(url, { headers: { 'Authorization': `Bearer ${c.atKey}` } });
+    if (!res.ok) throw new Error('無法讀取');
+    const json = await res.json();
+    allEvents = (json.records||[]).map(r => {
+      const f = r.fields;
+      // Parse 開始時間 and 結束時間
+      let dateStr = '', timeStr = '', endTimeStr = '';
+      if (f['開始時間']) {
+        const dt = new Date(f['開始時間']);
+        const local = new Date(dt.getTime() + 8*60*60*1000);
+        dateStr  = local.toISOString().slice(0,10);
+        timeStr  = local.toISOString().slice(11,16);
+      }
+      if (f['結束時間']) {
+        const dt = new Date(f['結束時間']);
+        const local = new Date(dt.getTime() + 8*60*60*1000);
+        endTimeStr = local.toISOString().slice(11,16);
+      }
+      // Parse deadline
+      let deadlineStr = '';
+      if (f['報名截止日期']) {
+        const dd = new Date(f['報名截止日期']);
+        const ddLocal = new Date(dd.getTime() + 8*60*60*1000);
+        deadlineStr = ddLocal.toISOString().slice(0,10);
+      }
+      const imgUrl = f['活動圖片網址'] || '';
+      return {
+        _id:          r.id,
+        _dateStr:     dateStr,
+        _timeStr:     timeStr,
+        _endTimeStr:  endTimeStr,
+        _deadlineStr: deadlineStr,
+        _imgUrl:      imgUrl,
+        _imgName:     '',
+        '活動名稱':         f['活動名稱'] || '',
+        '場地':            f['場地'] || '',
+        '活動文案':         f['活動文案'] || '',
+        '活動費用/人':      f['活動費用/人'] || '',
+        '活動負責人':       f['活動負責人'] || '',
+        '報名方式':         f['報名方式'] || '',
+        '活動報名連結':     f['活動報名連結'] || '',
+        '活動報名狀況連結': f['活動報名狀況連結'] || '',
+      };
+    });
+    renderEvents();
+  } catch(err) {
+    container.innerHTML = `<div class="events-grid"><div class="state-box"><div class="state-icon">😔</div><h3>載入失敗</h3><p>${err.message}</p></div></div>`;
+  }
+}
+
+function renderEvents() {
+  const container = document.getElementById('eventsContainer');
+  const count = document.getElementById('eventCount');
+
+  if (!allEvents.length) {
+    container.innerHTML = `<div class="events-grid"><div class="state-box"><div class="state-icon">📋</div><h3>目前沒有活動</h3><p>成為第一個上架活動的夥伴！</p></div></div>`;
+    count.textContent = '';
+    return;
+  }
+
+  const now = new Date();
+  const todayStr = now.toISOString().split('T')[0];
+  // Start of this week (Monday)
+  const dayOfWeek = now.getDay(); // 0=Sun
+  const diffToMon = (dayOfWeek === 0 ? -6 : 1 - dayOfWeek);
+  const weekStart = new Date(now); weekStart.setDate(now.getDate() + diffToMon); weekStart.setHours(0,0,0,0);
+  const weekEnd   = new Date(weekStart); weekEnd.setDate(weekStart.getDate() + 6); weekEnd.setHours(23,59,59,999);
+  const weekStartStr = weekStart.toISOString().split('T')[0];
+  const weekEndStr   = weekEnd.toISOString().split('T')[0];
+
+  const thisWeek = allEvents.filter(e => e['_dateStr'] >= weekStartStr && e['_dateStr'] <= weekEndStr);
+  const future   = allEvents.filter(e => e['_dateStr'] > weekEndStr);
+  const past     = allEvents.filter(e => e['_dateStr'] < weekStartStr);
+
+  const total = thisWeek.length + future.length + past.length;
+  count.textContent = `共 ${total} 場`;
+
+  let html = '';
+
+  if (thisWeek.length) {
+    html += buildSection('🔥 本週活動', thisWeek, 'section-this-week');
+  }
+  if (future.length) {
+    html += buildSection('📅 未來活動', future, 'section-future');
+  }
+  if (past.length) {
+    html += buildSection('✅ 近期結束', past, 'section-past');
+  }
+
+  container.innerHTML = html;
+}
+
+function buildSection(title, events, cls) {
+  return `
+    <div class="event-section ${cls}">
+      <div class="section-label-row">
+        <span class="section-label-title">${title}</span>
+        <span class="section-label-count">${events.length} 場</span>
+      </div>
+      <div class="events-grid">
+        ${events.map(buildCard).join('')}
+      </div>
+    </div>`;
+}
+
+function buildCard(e) {
+  // Date badge
+  let dateBadge = '';
+  if (e['_dateStr']) {
+    const d = new Date(e['_dateStr']+'T00:00:00');
+    const months = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+    dateBadge = `<div class="card-date-badge"><div class="badge-month">${months[d.getMonth()]}</div><div class="badge-day">${d.getDate()}</div></div>`;
+  }
+
+  const days = ['日','一','二','三','四','五','六'];
+  const dateLabel = e['_dateStr'] ? (() => {
+    const d = new Date(e['_dateStr']+'T00:00:00');
+    return `${e['_dateStr']} (${days[d.getDay()]})`;
+  })() : '';
+  const timeLabel = e['_timeStr'] ? (e['_endTimeStr'] ? `${e['_timeStr']} – ${e['_endTimeStr']}` : e['_timeStr']) : '';
+
+  const isFree = !e['活動費用/人'] || e['活動費用/人']==='免費' || e['活動費用/人']==='0' || e['活動費用/人'].includes('免費');
+  const priceHTML = isFree
+    ? `<span class="price-free">免費</span>`
+    : `<span class="price-amount">NT$ ${e['活動費用/人']}</span>`;
+
+  const deadlineHTML = e['_deadlineStr'] ? (() => {
+    const diff = Math.ceil((new Date(e['_deadlineStr'])-new Date())/86400000);
+    if (diff < 0) return '<div class="deadline-txt">報名已截止</div>';
+    if (diff === 0) return '<div class="deadline-txt">⚡ 今天截止！</div>';
+    if (diff <= 3) return `<div class="deadline-txt">⚡ 還剩 ${diff} 天報名</div>`;
+    return '';
+  })() : '';
+
+  const regType = e['報名方式'] || '';
+  const regLink = e['活動報名連結'] || '';
+  let regBtn = '';
+  if (regLink) {
+    regBtn = `<a class="reg-btn" href="${regLink}" target="_blank">立即報名 →</a>`;
+  } else if (regType === '群組回報') {
+    regBtn = `<span class="reg-btn btn-disabled">群組回報</span>`;
+  }
+
+  // Image: attachment URL + download button
+  const imgUrl  = e['_imgUrl'] || '';
+  const imgName = e['_imgName'] || '活動圖片';
+  const imgContent = imgUrl
+    ? `<img src="${imgUrl}" alt="${e['活動名稱']||''}" onerror="this.parentNode.innerHTML='<div class=\\'card-img-placeholder\\'>📌</div>'">`
+    : `<div class="card-img-placeholder">📌</div>`;
+  const dlBtn = imgUrl
+    ? `<a class="download-btn" href="${imgUrl}" download="${imgName}" target="_blank" title="下載活動圖片">⬇ 下載圖片</a>`
+    : '';
+
+  const statusLink = e['活動報名狀況連結'] || '';
+  const statusBtn = statusLink
+    ? `<button class="status-btn" data-url="${encodeURIComponent(statusLink)}" onclick="revealStatus(this)" title="查看報名狀況">🔒 報名狀況</button>`
+    : '';
+
+  return `
+<div class="event-card">
+  <div class="card-img-wrap">
+    ${imgContent}
+    ${dateBadge}
+  </div>
+  <div class="card-body">
+    <div class="card-title">${e['活動名稱']||''}</div>
+    <div class="card-meta">
+      ${dateLabel ? `<div class="meta-row"><span class="meta-icon">📅</span><span>${dateLabel}${timeLabel?' &nbsp;'+timeLabel:''}</span></div>` : ''}
+      ${e['場地'] ? `<div class="meta-row"><span class="meta-icon">📍</span><span>${e['場地']}</span></div>` : ''}
+      ${e['活動負責人'] ? `<div class="meta-row"><span class="meta-icon">👤</span><span>${e['活動負責人']}</span></div>` : ''}
+      ${e['活動文案'] ? `<div class="meta-row"><span class="meta-icon">📝</span><span style="color:var(--text-muted);font-size:12px;line-height:1.4">${e['活動文案'].slice(0,60)}${e['活動文案'].length>60?'…':''}</span></div>` : ''}
+      ${statusBtn ? `<div class="meta-row status-row"><span class="meta-icon">📊</span>${statusBtn}</div>` : ''}
+      ${dlBtn ? `<div class="meta-row"><span class="meta-icon">🖼</span>${dlBtn}</div>` : ''}
+    </div>
+    <div class="card-divider"></div>
+    <div class="card-footer">
+      <div class="price-wrap">
+        ${priceHTML}
+        ${deadlineHTML}
+      </div>
+      <div style="display:flex;gap:7px;align-items:center">
+        ${regBtn}
+        <button class="delete-btn" data-id="${e._id||''}" data-name="${(e['活動名稱']||'').replace(/"/g,'')}" onclick="confirmDelete(this)" title="刪除活動">🗑</button>
+      </div>
+    </div>
+  </div>
+</div>`;
+}
+
+// ─── TOAST ───
+function toast(msg, type='') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show ' + type;
+  setTimeout(() => t.className='toast', 3600);
+}
+
+// ─── STATUS LINK REVEAL ───
+let pendingStatusBtn = null;
+
+function revealStatus(btn) {
+  // If already unlocked (now an <a>), do nothing — link handles it
+  if (btn.classList.contains('unlocked')) return;
+  // If admin mode already, reveal directly
+  if (adminMode) {
+    showStatusLink(btn);
+    return;
+  }
+  // Otherwise prompt password
+  pendingStatusBtn = btn;
+  document.getElementById('statusPwdInput').value = '';
+  document.getElementById('statusPwdErr').textContent = '';
+  document.getElementById('statusOverlay').classList.add('open');
+  setTimeout(() => document.getElementById('statusPwdInput').focus(), 100);
+}
+
+function checkStatusPwd() {
+  const val = document.getElementById('statusPwdInput').value;
+  const pwd = getCfg().pw || 'shopcom2024';
+  if (val === pwd) {
+    document.getElementById('statusOverlay').classList.remove('open');
+    if (pendingStatusBtn) showStatusLink(pendingStatusBtn);
+    pendingStatusBtn = null;
+  } else {
+    document.getElementById('statusPwdErr').textContent = '密碼錯誤';
+    document.getElementById('statusPwdInput').value = '';
+  }
+}
+
+function showStatusLink(btn) {
+  const url = decodeURIComponent(btn.dataset.url);
+  btn.outerHTML = `<a class="status-btn unlocked" href="${url}" target="_blank">📊 查看報名狀況 →</a>`;
+}
+
+
+let adminMode = false;
+
+function openAdminLogin() {
+  if (adminMode) { exitAdminMode(); return; }
+  document.getElementById('adminPwdInput').value = '';
+  document.getElementById('adminPwdErr').textContent = '';
+  document.getElementById('adminOverlay').classList.add('open');
+  setTimeout(() => document.getElementById('adminPwdInput').focus(), 100);
+}
+function closeAdminLogin() {
+  document.getElementById('adminOverlay').classList.remove('open');
+}
+function checkAdminPwd() {
+  const val = document.getElementById('adminPwdInput').value;
+  const pwd = getCfg().pw || 'shopcom2024';
+  if (val === pwd) {
+    closeAdminLogin();
+    adminMode = true;
+    document.body.classList.add('admin-mode');
+    document.getElementById('adminToggleBtn').style.display = 'flex';
+    document.getElementById('adminToggleBtn').textContent = '✕ 退出管理';
+    toast('已進入管理員模式', 'success');
+  } else {
+    document.getElementById('adminPwdErr').textContent = '密碼錯誤';
+    document.getElementById('adminPwdInput').value = '';
+  }
+}
+function toggleAdminMode() { exitAdminMode(); }
+function exitAdminMode() {
+  adminMode = false;
+  document.body.classList.remove('admin-mode');
+  document.getElementById('adminToggleBtn').style.display = 'none';
+  toast('已退出管理員模式');
+}
+
+function confirmDelete(btn) {
+  if (!adminMode) return;
+  const id = btn.dataset.id;
+  const name = btn.dataset.name;
+  if (!id) { toast('找不到活動 ID', 'error'); return; }
+  if (!confirm(`確定要刪除「${name}」嗎？此操作無法復原。`)) return;
+  deleteEvent(id);
+}
+
+async function deleteEvent(id) {
+  const c = getCfg();
+  if (!c.atKey || !c.atBase) { toast('Airtable 未設定', 'error'); return; }
+  try {
+    const res = await fetch(`https://api.airtable.com/v0/${c.atBase}/${encodeURIComponent(c.atTable)}/${id}`, {
+      method: 'DELETE',
+      headers: { 'Authorization': `Bearer ${c.atKey}` }
+    });
+    if (!res.ok) { const e = await res.json(); throw new Error(e.error?.message || '刪除失敗'); }
+    toast('活動已刪除', 'success');
+    loadEvents();
+  } catch(err) {
+    toast('刪除失敗：' + err.message, 'error');
+  }
+}
+
+// ─── INIT ───
+loadEvents();
+checkBanner();
+initDatePicker();
+document.getElementById('cfgOverlay').addEventListener('click', function(e){ if(e.target===this)closeCfg(); });
+document.getElementById('adminOverlay').addEventListener('click', function(e){ if(e.target===this)closeAdminLogin(); });
+document.getElementById('statusOverlay').addEventListener('click', function(e){ if(e.target===this)this.classList.remove('open'); });
+</script>
+</body>
+</html>
